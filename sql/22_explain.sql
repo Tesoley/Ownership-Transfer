@@ -2,19 +2,27 @@
 drop index if exists ownership_person_idx;
 analyze;
 
---статистика заяв за типами i статусами
-explain (analyze, buffers)
-select a.application_type,
-       a.status,
-       count(*) as applications,
-       round(100.0 * count(*) / sum(count(*)) over (), 1) as percent_of_all,
-       round(avg(extract(epoch from (a.closed_at - a.created_at)) / 86400)::numeric, 1)
-           as avg_days_to_close
-from application as a
-group by a.application_type, a.status
-order by a.application_type, a.status;
+-- статистика заяв за типами та статусами
+select application_type, status, count(*) as applications
+from application
+group by application_type, status
+order by application_type, status;
 
--- 2: історія власності однієї особи (особа 1100003 мала двох власників авто)
+-- План запиту 1
+select application_type, status, count(*) as applications
+from application
+group by application_type, status
+order by application_type, status;
+
+--2: історія власності однієї особи (особа 1100003 мала двох власників авто)
+select v.vin, v.make, v.model, o.valid_from, o.valid_to
+from ownership as o
+join vehicle as v
+  on v.vehicle_id = o.vehicle_id
+where o.person_id = 1100003
+order by o.valid_from;
+
+-- План запиту 2
 explain (analyze, buffers)
 select v.vin, v.make, v.model, o.valid_from, o.valid_to
 from ownership as o

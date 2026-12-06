@@ -1,15 +1,16 @@
+
 #!/usr/bin/env bash
 # Використання: ./run.sh <reset|module1|module2|module3|history|story|psql>
 set -euo pipefail
 cd "$(dirname "$0")"
-
+ 
 # run <файл> [ON_ERROR_STOP: 1 (типово) або 0]
 run() {
   echo; echo ">>> $1"
   docker compose exec -T db psql -U postgres -d regdb \
     -v ON_ERROR_STOP="${2:-1}" -f "/sql/$1"
 }
-
+ 
 case "${1:-}" in
   reset)   # чиста база
     docker compose down -v
@@ -29,6 +30,9 @@ case "${1:-}" in
     run 15_rollback_test.sql 0                  # очікувана помилка ownership_pkey
     run 16_withdraw_application.sql
     echo; echo "Далі виконайте 17_concurrency.sql вручну у двох вкладках, потім: ./run.sh history" ;;
+  module4) # модуль 4: потрібна чиста база після ./run.sh reset і module1 (без 03)
+    run 21_bulk_data.sql
+    run 23_explain_two_queries.sql; run 24_index_experiment.sql ;;
   history) run 18_ownership_history.sql ;;
   story)   # паралельний сценарій: чиста база + підготовка
     "$0" reset
@@ -37,5 +41,5 @@ case "${1:-}" in
     echo; echo "Готово. Відкрийте два термінали: ./run.sh psql  — і виконуйте 19 (А) та 20 (Б) по кроках." ;;
   psql)    # інтерактивна сесія
     docker compose exec db psql -U postgres -d regdb ;;
-  *) echo "Використання: $0 {reset|module1|module2|module3|history|story|psql}"; exit 1 ;;
+  *) echo "Використання: $0 {reset|module1|module2|module3|module4|history|story|psql}"; exit 1 ;;
 esac
