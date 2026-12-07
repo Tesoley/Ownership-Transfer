@@ -10,4 +10,6 @@
 5. claude proposed with pg_size_pretty, it is seems nice to keep
 6. claude generated tables for report 4 (the data is not generated and origianl from pgadmin...)
 
-### Valeriia — ChatGPT, 1, 4, 6–7 грудня 2026. Використано для допомоги з SQL-фрагментами, тестами, пояснення помилок і чернетки тексту звіту. Результати перевірено запуском у PostgreSQL: позитивні й негативні тести, commit/rollback, паралельні сесії та відтворення на чистій базі.
+### Valeriia:
+
+ChatGPT, 1, 4, 6–7 грудня 2026. Використано для допомоги з SQL-фрагментами, тестами, пояснення помилок і чернетки тексту звіту. Результати перевірено запуском у PostgreSQL: позитивні й негативні тести, commit/rollback, паралельні сесії та відтворення на чистій базі.
