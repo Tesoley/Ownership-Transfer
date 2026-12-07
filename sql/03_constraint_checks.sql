@@ -75,3 +75,27 @@ insert into ownership (ownership_id, vehicle_id, person_id, application_id, vali
 values (100001, 1, 1, null, '2026-06-01', '2026-05-31');
 
 rollback;
+
+-- 8. unique index: one current owner per vehicle
+-- помилка: автомобіль має двох поточних власників
+begin;
+
+insert into ownership
+    (ownership_id, vehicle_id, person_id, application_id, valid_from, valid_to)
+values
+    (100001, 1, 1, null, '2026-12-01', null),
+    (100002, 1, 2, null, '2026-12-01', null);
+
+rollback;
+
+-- 9. unique index: one active application per vehicle
+-- помилка: дві активні заяви для одного автомобіля
+begin;
+
+insert into application
+    (application_id, number, vehicle_id, application_type, created_by, status, created_at)
+values
+    (100001, 'TEST-ACTIVE-100001', 1, 'Sale', 101, 'Submitted', '2026-12-01 10:00:00+02'),
+    (100002, 'TEST-ACTIVE-100002', 1, 'Sale', 101, 'Needs_info', '2026-12-01 11:00:00+02');
+
+rollback;
