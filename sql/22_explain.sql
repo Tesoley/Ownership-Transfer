@@ -9,6 +9,7 @@ group by application_type, status
 order by application_type, status;
 
 -- План запиту 1
+explain (analyze, buffers)
 select application_type, status, count(*) as applications
 from application
 group by application_type, status
