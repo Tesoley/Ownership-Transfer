@@ -10,19 +10,21 @@
 1. `01_schema.sql`
 2. `02_insert.sql`
 3. `21_claude_population.sql` — генерація даних (один раз)
-4. `23_explain.sql` — статистичний запит і плани двох запитів
-5. `24_index_testing.sql` — експеримент з індексом (можна повторювати)
+4. `22_explain.sql` — статистичний запит і плани двох запитів
+5. `23_index_testing.sql` — експеримент з індексом (можна повторювати)
 
 Через Docker: `./run.sh reset && ./run.sh module1 && ./run.sh module4`.
+
+Увага: reset видаляє поточні дані Docker-проєкту.
 
 ## Що здається
 
 | Вимога | Файл |
 |--------|------|
 | Більший набір даних: SQL генерації та кількості записів | `21_claude_population.sql` |
-| Статистичний запит (заяви за типами й статусами) | `23_explain.sql` (запит 1) |
-| Плани `EXPLAIN (ANALYZE, BUFFERS)` двох запитів | `23_explain.sql` |
-| Експеримент з індексом до/після | `24_index_tesding.sql` |
+| Статистичний запит (заяви за типами й статусами) | `22_explain.sql` (запит 1) |
+| Плани `EXPLAIN (ANALYZE, BUFFERS)` двох запитів | `22_explain.sql` |
+| Експеримент з індексом до/після | `23_index_tesding.sql` |
 | Висновок |  нижче |
 
 ## 1. Дані (`21_claude_population.sql`)
@@ -48,7 +50,7 @@
 | Показник | Значення |
 |----------|----------|
 | Сканування таблиці | `секвенційне |
-| Агрегація | `Partial HashAggregate` → `Finalize GroupAggregate` → `WindowAgg` |
+| Агрегація | `Partial HashAggregate` → `Finalize GroupAggregate` |
 | Execution Time | 145.736 мс |
 | Buffers | shared hit = 2836 |
 | Рядків у результаті | 6 груп (5 статусів для продаж+ Submitted для Inheritance) |
