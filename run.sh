@@ -1,4 +1,3 @@
-
 #!/usr/bin/env bash
 # Використання: ./run.sh <reset|module1|module2|module3|history|story|psql>
 set -euo pipefail
@@ -22,7 +21,8 @@ case "${1:-}" in
     for f in 04a_module_setup 04b_document_test_data 05_add_document \
              06_missing_documents 07_add_document_verification \
              08_add_person_verification 09_add_vehicle_verification \
-             10_update_inheritance_details 11_create_inheritance; do
+             10_update_inheritance_details 10b_resume_application \
+             11_create_inheritance; do
       run "$f.sql"; done
     run 12_transaction_rollback_test.sql 0 ;;   # містить навмисну помилку
   module3) # 13-16; 17 вручну у двох вкладках, потім ./run.sh history
@@ -32,7 +32,8 @@ case "${1:-}" in
     echo; echo "Далі виконайте 17_concurrency.sql вручну у двох вкладках, потім: ./run.sh history" ;;
   module4) # модуль 4: потрібна чиста база після ./run.sh reset і module1 (без 03)
     run 21_claude_population.sql
-    run 23_explain.sql; run 24_index_testing.sql ;;
+    run 22_explain.sql
+    run 23_index_testing.sql ;;
   history) run 18_ownership_history.sql ;;
   story)   # паралельний сценарій: чиста база + підготовка
     "$0" reset
