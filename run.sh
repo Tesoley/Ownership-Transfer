@@ -31,8 +31,8 @@ case "${1:-}" in
     run 16_withdraw_application.sql
     echo; echo "Далі виконайте 17_concurrency.sql вручну у двох вкладках, потім: ./run.sh history" ;;
   module4) # модуль 4: потрібна чиста база після ./run.sh reset і module1 (без 03)
-    run 21_bulk_data.sql
-    run 23_explain_two_queries.sql; run 24_index_experiment.sql ;;
+    run 21_claude_population.sql
+    run 23_explain.sql; run 24_index_testing.sql ;;
   history) run 18_ownership_history.sql ;;
   story)   # паралельний сценарій: чиста база + підготовка
     "$0" reset
